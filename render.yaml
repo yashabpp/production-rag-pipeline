@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: rag-app
+    runtime: python
+    # The embedding + cross-encoder models need ~1.5-2 GB RAM. On a small
+    # instance, set RERANKER=llm to skip the local cross-encoder.
+    plan: standard
+    buildCommand: pip install -r requirements.txt
+    # Ingest the bundled data folder at deploy time, then serve.
+    startCommand: python -m app.ingest && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: RETRIEVAL_MODE
+        value: hybrid
+      - key: RERANKER
+        value: cross_encoder

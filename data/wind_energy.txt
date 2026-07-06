@@ -1,0 +1,28 @@
+Wind Energy: Onshore and Offshore
+
+Wind turbines convert the kinetic energy of moving air into electricity. The power
+available in wind scales with the cube of wind speed, so a site with twice the average
+wind speed offers eight times the energy. This is why turbine siting and hub height
+matter enormously: wind speeds increase with altitude, and modern turbines with hub
+heights above 100 meters can access steadier, faster winds.
+
+The theoretical maximum efficiency of a wind turbine is set by the Betz limit, which
+states that no turbine can capture more than 59.3 percent of the kinetic energy in wind.
+Real turbines achieve 35 to 45 percent efficiency at optimal wind speeds.
+
+Onshore wind is among the cheapest sources of new electricity, with levelized costs
+competitive with utility-scale solar. Offshore wind costs more to build and maintain, but
+offshore sites offer stronger and more consistent winds, higher capacity factors (often
+45 to 60 percent versus 25 to 35 percent onshore), and proximity to coastal population
+centers. Floating offshore platforms, still an emerging technology, allow turbines in
+waters deeper than 60 meters where fixed foundations are impractical.
+
+Wind power's main challenges are variability and transmission. Wind output can swing
+significantly over hours, requiring grid balancing resources. The best wind resources are
+often far from demand centers, requiring long-distance transmission lines that face
+permitting delays. Curtailment - deliberately reducing turbine output when the grid
+cannot absorb it - wastes potential generation and erodes project economics.
+
+Repowering, replacing older turbines with fewer but larger modern ones, has become common
+in mature markets. A single modern 6 MW turbine can replace several 1990s-era 600 kW
+machines while producing more total energy from the same site.

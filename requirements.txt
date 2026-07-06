@@ -1,0 +1,9 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+anthropic>=0.50
+chromadb>=0.5
+rank-bm25>=0.2.2
+sentence-transformers>=3.0
+pypdf>=5.0
+pydantic>=2.7
+pydantic-settings>=2.3

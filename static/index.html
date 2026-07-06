@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Query Console</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: Georgia, 'Times New Roman', serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem;
+         background: #f4f1ea; color: #2b2620; }
+  h1 { font-weight: normal; font-style: italic; border-bottom: 2px solid #c1662f; padding-bottom: .4rem; }
+  textarea { width: 100%; min-height: 80px; font: inherit; padding: .6rem; box-sizing: border-box;
+             border: 1px solid #b9ab94; border-radius: 6px; background: #fffdf8; }
+  .row { display: flex; gap: .75rem; align-items: center; margin: .6rem 0 1.2rem; }
+  select, button { font: inherit; padding: .45rem .9rem; border-radius: 6px; border: 1px solid #b9ab94; }
+  button { background: #c1662f; color: #fff; border: none; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .card { background: #fffdf8; border: 1px solid #d8cdb8; border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; }
+  .meta { font-size: .85rem; color: #6b6152; display: flex; flex-wrap: wrap; gap: 1rem; }
+  .cite { border-left: 3px solid #c1662f; padding: .3rem .8rem; margin: .6rem 0; font-size: .9rem; }
+  .cite .src { font-weight: bold; }
+  .err { color: #a03020; }
+  .refused { color: #8a6d1a; font-style: italic; }
+</style>
+</head>
+<body>
+<h1>RAG Query Console</h1>
+
+<textarea id="q" placeholder="Ask a question about the indexed documents…"></textarea>
+<div class="row">
+  <label>Retrieval:
+    <select id="mode">
+      <option value="">default (hybrid)</option>
+      <option value="hybrid">hybrid</option>
+      <option value="vector">vector only</option>
+    </select>
+  </label>
+  <button id="go">Ask</button>
+  <span id="status" class="meta"></span>
+</div>
+
+<div id="out"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+async function ask() {
+  const question = $("q").value.trim();
+  if (question.length < 3) return;
+  $("go").disabled = true;
+  $("status").textContent = "thinking…";
+  $("out").innerHTML = "";
+  try {
+    const body = { question };
+    if ($("mode").value) body.mode = $("mode").value;
+    const res = await fetch("/query", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || res.statusText);
+    render(data);
+  } catch (e) {
+    $("out").innerHTML = `<div class="card err">${e.message}</div>`;
+  } finally {
+    $("go").disabled = false;
+    $("status").textContent = "";
+  }
+}
+
+function esc(s) {
+  return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function render(d) {
+  const cites = d.citations.map(c =>
+    `<div class="cite"><span class="src">[${c.n}] ${esc(c.source)}</span>
+     <span class="meta">confidence ${c.confidence}</span><br>${esc(c.snippet)}…</div>`).join("");
+  $("out").innerHTML = `
+    <div class="card">
+      <p class="${d.answered ? "" : "refused"}">${esc(d.answer)}</p>
+      ${cites}
+      <div class="meta">
+        <span>model: ${d.model ?? "—"}</span>
+        <span>route: ${esc(d.routing_reason)}</span>
+        <span>retrieval conf: ${d.retrieval_confidence}</span>
+        <span>tokens: ${d.input_tokens} in / ${d.output_tokens} out</span>
+        <span>cost: $${d.cost_usd}</span>
+        <span>${d.latency_ms} ms</span>
+      </div>
+    </div>`;
+}
+
+$("go").addEventListener("click", ask);
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); });
+</script>
+</body>
+</html>

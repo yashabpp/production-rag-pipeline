@@ -1,0 +1,30 @@
+Solar Power: Technology and Economics
+
+Photovoltaic (PV) cells convert sunlight directly into electricity using semiconductor
+materials, most commonly crystalline silicon. When photons strike the cell, they knock
+electrons loose, creating a direct current that an inverter converts to alternating
+current for grid use. Modern commercial silicon panels reach efficiencies of 20 to 23
+percent, while laboratory multi-junction cells have exceeded 47 percent under
+concentrated light.
+
+The cost of solar has fallen dramatically. Between 2010 and 2023, the levelized cost of
+electricity (LCOE) from utility-scale solar dropped by roughly 90 percent, making it the
+cheapest source of new electricity generation in many regions. This decline was driven by
+manufacturing scale, improved cell efficiency, and reduced soft costs such as permitting
+and installation labor.
+
+Solar generation is intermittent: output peaks at midday and falls to zero at night. This
+creates the so-called duck curve, where net demand on the grid dips at midday and ramps
+steeply in the evening. Grid operators manage this with battery storage, demand response,
+and flexible gas peaker plants.
+
+Concentrated solar power (CSP) is an alternative to photovoltaics. CSP plants use mirrors
+to focus sunlight onto a receiver, heating a working fluid such as molten salt that
+drives a steam turbine. Because molten salt retains heat, CSP plants can generate
+electricity for several hours after sunset, providing built-in storage that PV lacks.
+However, CSP is more expensive than PV and only economical in regions with very high
+direct sunlight, such as deserts.
+
+Rooftop solar differs from utility-scale solar in economics and grid impact. Rooftop
+systems offset retail electricity prices, which are higher than wholesale prices, but
+their installed cost per watt is two to three times that of utility-scale farms.

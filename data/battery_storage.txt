@@ -1,0 +1,30 @@
+Grid-Scale Battery Storage
+
+Lithium-ion batteries dominate grid-scale storage today, accounting for over 90 percent
+of new installations. Their costs fell about 85 percent between 2013 and 2023, following
+a learning curve driven largely by electric vehicle manufacturing scale. A typical
+grid battery installation in 2024 provides two to four hours of discharge at rated power.
+
+Batteries serve several distinct grid roles. Energy arbitrage stores cheap midday solar
+power for the evening demand peak. Frequency regulation uses the battery's millisecond
+response time to stabilize grid frequency, a service traditionally provided by spinning
+turbines. Capacity firming smooths the output of wind and solar farms, and transmission
+deferral places batteries at congested nodes to postpone expensive line upgrades.
+
+Lithium iron phosphate (LFP) chemistry has overtaken nickel manganese cobalt (NMC) for
+stationary storage. LFP offers lower energy density but better thermal stability, longer
+cycle life (often 6,000 or more cycles), and no dependence on cobalt, whose supply chain
+raises cost and ethical concerns.
+
+Alternatives to lithium-ion target longer durations. Flow batteries, such as vanadium
+redox systems, store energy in liquid electrolyte tanks and can economically provide
+eight or more hours of storage because energy capacity scales independently from power.
+Sodium-ion batteries promise lower costs using abundant materials and are entering
+commercial production. Compressed air and pumped hydro remain the cheapest options for
+very long duration storage, but both are constrained by geography.
+
+Battery degradation depends on cycling depth, temperature, and charge rates. Operators
+typically warranty 70 to 80 percent of original capacity after 10 to 15 years. Battery
+energy storage systems also require sophisticated software: the battery management system
+protects cells, while energy management software decides when to charge and discharge
+based on price forecasts.
